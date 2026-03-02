@@ -11,7 +11,7 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+// To capture performance metrics, pass in a logger.
+// Example: reportWebVitals(console.log)
+// You can also forward results to analytics. More info: https://bit.ly/CRA-vitals
 reportWebVitals();

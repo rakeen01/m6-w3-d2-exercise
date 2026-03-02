@@ -1,11 +1,10 @@
-import logo from './logo.svg';
-import { BrowserRouter as Router, Routes, Route, Link, Outlet, useParams } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Outlet, useParams } from 'react-router-dom';
 import './App.css';
 
 function App() {
   return (
-    <Router>
-      <nav style={{ display: 'flex', gap: '10px' }}>
+    <BrowserRouter>
+      <nav style={{ display: 'flex', gap: '0.75rem' }}>
         <Link to="/">Home</Link>
         <Link to="/about">About</Link>
         <Link to="/posts">Blog</Link>
@@ -13,61 +12,79 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/posts" element={<Posts />}>
-          <Route index element={<PostLists />} />
-          <Route path=":slug" element={<Post />} />
+        <Route path="/posts" element={<BlogLayout />}>
+          <Route index element={<PostList />} />
+          <Route path=":slug" element={<PostDetails />} />
         </Route>
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 }
+
 function Home() {
-  return <div>
-    <h2>Home View</h2>
-    <p>Welcome to the home page</p>
-  </div>;
-}
-function About() {
-  return <div>
-    <h2>About View</h2>
-    <p>Welcome to the about page</p>
-  </div>;
+  return (
+    <div>
+      <h2>Home View</h2>
+      <p>Welcome to the home page</p>
+    </div>
+  );
 }
 
-const BlogPosts = {
+function About() {
+  return (
+    <div>
+      <h2>About View</h2>
+      <p>Rakeen builds practical web apps with clean, focused UI.</p>
+    </div>
+  );
+}
+
+const postCatalog = {
   1: {
-    title: 'Blog Post 1',
-    content: 'This is the content of blog post 1'
+    title: 'Rakeen Intro',
+    content: 'Rakeen enjoys building simple React projects that stay easy to use.'
   },
   2: {
-    title: 'Blog Post 2',
-    content: 'This is the content of blog post 2'
+    title: 'Rakeen Update',
+    content: 'Rakeen is refining routing and component structure one exercise at a time.'
   }
+};
+
+function BlogLayout() {
+  return (
+    <div>
+      <h2>Blog Posts</h2>
+      <Outlet />
+    </div>
+  );
 }
 
-function Posts() {
-  return <div>
-    <h2>Blog Posts</h2>
-    <Outlet />
-  </div>
-}
-
-function Post() {
+function PostDetails() {
   const { slug } = useParams();
-  const post = BlogPosts[slug];
-  return <div>
-    <h2>{post.title}</h2>
-    <p>{post.content}</p>
-  </div>
+  const activePost = postCatalog[slug];
+
+  if (!activePost) {
+    return <p>Post not found.</p>;
+  }
+
+  return (
+    <div>
+      <h2>{activePost.title}</h2>
+      <p>{activePost.content}</p>
+    </div>
+  );
 }
 
-function PostLists() {
-  return <ul>
-    {Object.entries(BlogPosts).map(([slug, { title }]) => (
-      <li key={slug}>
-        <Link to={`/posts/${slug}`}>{title}</Link>
-      </li>
-    ))}
-  </ul>
+function PostList() {
+  return (
+    <ul>
+      {Object.entries(postCatalog).map(([postId, postInfo]) => (
+        <li key={postId}>
+          <Link to={`/posts/${postId}`}>{postInfo.title}</Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
+
 export default App;
